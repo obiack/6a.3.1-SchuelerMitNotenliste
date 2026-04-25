@@ -10,7 +10,7 @@ public class Schueler implements Comparable<Schueler>, Serializable {
     private String nachname;
     private char gruppe;
 
-    Map<Gegenstand, Integer> noten;
+    Map<Gegenstand, Note> noten;
 
 
     public Schueler(int katalognummer, String vorname, String nachname, char gruppe) {
@@ -50,10 +50,14 @@ public class Schueler implements Comparable<Schueler>, Serializable {
 
         return Character.compare(gruppe,schueler.gruppe);
     }
+    @Override
+    public String toString() {
+        return this.nachname;
+    }
     public String notenListe() {
         String ret = "";
 
-        for(Map.Entry<Gegenstand, Integer> entry : noten.entrySet()) {
+        for(Map.Entry<Gegenstand, Note> entry : noten.entrySet()) {
 
             if(!ret.isEmpty()) ret += ", ";
             ret += entry.getKey() + " (" + entry.getKey().getBeschreibung() + "): " + entry.getValue();
@@ -62,9 +66,9 @@ public class Schueler implements Comparable<Schueler>, Serializable {
         return ret;
     }
     public int note(Gegenstand g) {
-        return noten.get(g);
+        return noten.get(g).getValue();
     }
-    public void noteHinzu(Gegenstand g, int note) {
+    public void noteHinzu(Gegenstand g, Note note) {
         noten.put(g, note);
     }
 }
